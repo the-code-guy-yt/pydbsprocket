@@ -33,4 +33,3 @@ class OutputParameter(Param):
 class InputCollectionParameter(Param):
     def __init__(self, value, data_type: DataType|str):
         super().__init__(value=value, data_type=data_type)
-        

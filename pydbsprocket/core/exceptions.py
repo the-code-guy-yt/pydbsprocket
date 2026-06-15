@@ -6,7 +6,7 @@ class ConnectionPoolError(DatabaseProviderError):
     """Raised when connection pool operations fail."""
     pass
 
-class ConnectionError(DatabaseProviderError):
+class DataConnectionError(DatabaseProviderError):
     """Raised when database connection fails."""
     pass
 
