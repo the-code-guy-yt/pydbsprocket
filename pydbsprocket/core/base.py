@@ -49,5 +49,3 @@ class ProviderBase(ABC):
     async def health_check(self) -> bool:
         """Check if database connection is healthy."""
         raise NotImplementedError()
-
-

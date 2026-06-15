@@ -18,9 +18,8 @@ async def init_db_provider(provider_name: str, connection_config: ConnectionConf
     return __active_db_provider
 
 async def get_current_db_provider():
-    #Create and return a new singleton database connection
     global __active_db_provider
-    
+
     if __active_db_provider:
         return __active_db_provider
     
