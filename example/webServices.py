@@ -19,7 +19,7 @@ async def get_videos(channel_id: str):
     data = await get_channel_video_data(channel_id)
     row_count = len(data) - 1
     if row_count >=0:
-        headers = data[0]
+        headers = data[0] 
         row_count = len(data)-1
     else:
         row_count = 0

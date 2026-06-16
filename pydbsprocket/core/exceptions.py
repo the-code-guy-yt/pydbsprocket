@@ -13,7 +13,3 @@ class DataConnectionError(DatabaseProviderError):
 class QueryExecutionError(DatabaseProviderError):
     """Raised when query execution fails."""
     pass
-
-class HealthCheckError(DatabaseProviderError):
-    """Raised when database health check fails."""
-    pass
