@@ -11,7 +11,7 @@ class PostgresSQLProvider(ProviderBase):
     def __init__(self, config: ConnectionConfig):
         self.config = config
         self.pool: Optional[asyncpg.Pool] = None
-    
+
     async def create_pool(self) -> None:
         """Initialize the connection pool."""
         try:
@@ -45,8 +45,8 @@ class PostgresSQLProvider(ProviderBase):
             async with self.pool.acquire() as conn:
                 await conn.fetchval("SELECT 1")
             return True
-        except Exception as e:
-            raise HealthCheckError(f"Database health check failed: {e}") from e
+        except Exception:
+            return False
     
     @asynccontextmanager
     async def get_connection(self):
@@ -58,7 +58,7 @@ class PostgresSQLProvider(ProviderBase):
             async with self.pool.acquire() as conn:
                 yield conn
         except Exception as e:
-            raise ConnectionError(f"Database connection failed: {e}") from e
+            raise DataConnectionError(f"Database connection failed: {e}") from e
     
     @asynccontextmanager
     async def transaction(self):
