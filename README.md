@@ -21,7 +21,7 @@ Lightweight async Python database abstraction for calling stored procedures and 
 - Light weight - about as fast as it gets
 - Extensible - add your own providers
 - Does not allow you to accidentally expose queries - Raw SQL is not allowed
-- Immune to SQL Injection
+- Immune to SQL Injection - Ensure you don't use dynamic SQL in procedures!
 
 ---
 
